@@ -209,21 +209,35 @@ async function main() {
   console.log(`pulled ${items.length}/${meta.total} items`);
   if (meta.total > 0 && items.length < meta.total) console.log(`警告：拿到 ${items.length} 条，官网总数 ${meta.total} 条`);
 
-  for (const f of fs.readdirSync(OUT)) if (/^items-\d+\.json$/.test(f)) fs.unlinkSync(path.join(OUT, f));
+  // 稳定分桶（按番号首字符）：新条目只影响它所在的桶，App 可逐桶增量下载。
+  for (const f of fs.readdirSync(OUT)) if (/^items-.*\.json$/.test(f)) fs.unlinkSync(path.join(OUT, f));
+  const groups = new Map();
+  for (const it of items) {
+    const c = (it.code || '_')[0];
+    const b = /[A-Za-z0-9]/.test(c) ? c.toUpperCase() : '_';
+    if (!groups.has(b)) groups.set(b, []);
+    groups.get(b).push(it);
+  }
   const shards = [];
-  for (let i = 0, n = 0; i < items.length; i += SHARD, n++) {
-    const file = `items-${String(n).padStart(3, '0')}.json`;
-    const chunk = items.slice(i, i + SHARD);
-    fs.writeFileSync(path.join(OUT, file), JSON.stringify(chunk));
+  for (const [b, list] of [...groups.entries()].sort((x, y) => (x[0] < y[0] ? -1 : 1))) {
+    list.sort((x, y) => (x.code < y.code ? -1 : 1));
+    const file = `items-${b}.json`;
+    fs.writeFileSync(path.join(OUT, file), JSON.stringify(list));
     shards.push({
-      file, first: chunk[0].code, last: chunk[chunk.length - 1].code, count: chunk.length,
+      file, first: list[0].code, last: list[list.length - 1].code, count: list.length,
       sha256: crypto.createHash('sha256').update(fs.readFileSync(path.join(OUT, file))).digest('hex'),
     });
   }
-  if (meta.catalog) fs.writeFileSync(path.join(OUT, 'catalog.json'), JSON.stringify(meta.catalog));
+  let catalogSha = '';
+  if (meta.catalog) {
+    const catText = JSON.stringify(meta.catalog);
+    catalogSha = crypto.createHash('sha256').update(catText).digest('hex');
+    fs.writeFileSync(path.join(OUT, 'catalog.json'), catText);
+  }
   fs.writeFileSync(path.join(OUT, 'meta.json'), JSON.stringify({
-    v: 1, snapshot: meta.snapshot || '', total: items.length, serverTotal: meta.total,
-    generated_at: new Date().toISOString(), source: BASE, pageSize: PAGE, shardSize: SHARD, shards,
+    v: 2, snapshot: meta.snapshot || '', total: items.length, serverTotal: meta.total,
+    generated_at: new Date().toISOString(), source: BASE, shardBy: 'code[0]',
+    catalogSha256: catalogSha, shards,
   }, null, 2));
   console.log(`done: ${items.length} items, ${shards.length} shards`);
 
@@ -237,6 +251,12 @@ async function main() {
       git(['pull', '--rebase']);
       git(['push']);
       console.log('pushed to GitHub');
+      // 清 jsDelivr 边缘缓存（分支引用最长缓存 12 小时），否则 App 会读到旧数据
+      const files = fs.readdirSync(OUT).filter((f) => /\.json$/.test(f));
+      for (const f of files) {
+        try { await fetch(`https://purge.jsdelivr.net/gh/xiemoxiaoshaso-arch/ltx-data@main/data/${f}`); } catch { /* ignore */ }
+      }
+      console.log(`purged jsDelivr cache for ${files.length} files`);
     } else {
       console.log('no data changes, nothing to push');
     }
