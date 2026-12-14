@@ -155,7 +155,8 @@ async function main() {
         total = res.total;
         log(`total=${total} snapshot=${String(res.snapshot).slice(0, 12)}…`);
       }
-      snapshot = res.snapshot ?? snapshot;
+      // 后续页 snapshot 可能为空，不能覆盖第一页拿到的值
+      if (res.snapshot) snapshot = res.snapshot;
       // 旧服务端每页都返回总数；总数变了说明目录在爬取中变动，offset 可能漏行
       if (total > 0 && res.total > 0 && res.total !== total) dirty = true;
       const got = res.items || [];
