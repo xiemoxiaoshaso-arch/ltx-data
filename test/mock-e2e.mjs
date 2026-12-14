@@ -21,6 +21,7 @@ const items = Array.from({ length: TOTAL }, (_, i) => ({
 }));
 
 let sessions = new Map();
+let pageCount = 0;
 
 const server = http.createServer(async (req, res) => {
   const chunks = [];
@@ -44,11 +45,17 @@ const server = http.createServer(async (req, res) => {
     if (!s) { res.writeHead(428); res.end('{}'); return; }
     const body = JSON.parse(raw);
     const limit = body.limit || 60;
+    // MUTATE：模拟目录在爬取过程中新增条目（插入到最前面，导致 offset 分页漏行）
+    if (process.env.MUTATE && pageCount === 3) {
+      items.unshift({ code: 'AAAA-0001', title: 'inserted during crawl', score: 0 });
+    }
+    pageCount++;
     const after = process.env.IGNORE_AFTER ? '' : (body.after || '');
-    const sorted = items.filter((i) => i.code > after).sort((a, b) => a.code < b.code ? -1 : 1);
+    const dir = body.sort?.dir === 'desc' ? -1 : 1;
+    const sorted = items.filter((i) => dir > 0 ? i.code > after : (after ? i.code < after : true)).sort((a, b) => dir * (a.code < b.code ? -1 : 1));
     const page = sorted.slice(body.offset || 0, (body.offset || 0) + limit);
     const payload = {
-      total: body.count === false ? -1 : items.length,
+      total: (body.count === false && !process.env.IGNORE_AFTER) ? -1 : items.length,
       snapshot: 'snap-test',
       statusCounts: { all: items.length, ok: items.length, pending: 0 },
       genres: { g1: ['题材1', 'g1', 'g1'] },
@@ -99,9 +106,10 @@ server.listen(0, '127.0.0.1', async () => {
     const meta = JSON.parse(fs.readFileSync(path.join(out, 'meta.json'), 'utf8'));
     const shard0 = JSON.parse(fs.readFileSync(path.join(out, meta.shards[0].file), 'utf8'));
     const catalog = JSON.parse(fs.readFileSync(path.join(out, 'catalog.json'), 'utf8'));
+    const expected = process.env.MUTATE ? TOTAL + 1 : TOTAL;
     console.log('meta.total =', meta.total, 'shards =', meta.shards.length, 'first shard =', shard0.length,
       'catalog.total =', catalog.total, 'catalog.genres?', !!catalog.genres);
-    failed = !(meta.total === TOTAL && meta.shards.length === Math.ceil(TOTAL / 500) && shard0.length === 500 && catalog.total === TOTAL);
+    failed = !(meta.total === expected && meta.shards.length === Math.ceil(expected / 500) && shard0.length === 500 && catalog.total === TOTAL);
   }
   console.log(failed ? 'TEST FAILED' : 'TEST PASSED');
   fs.appendFileSync(path.join(import.meta.dirname, 'last-result.txt'), (failed ? 'TEST FAILED' : 'TEST PASSED') + '\n');

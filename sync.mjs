@@ -123,6 +123,7 @@ async function main() {
   let meta = null;
   let snapshot = null;
   let total = 0;
+  let dirty = false; // 爬取途中服务端总数变化 → 至少再来一遍并集
   // 单遍扫描：cursor=true 时用 after 游标（新服务端）；旧服务端忽略 after 时自动降级为 offset 分页。
   // 旧服务端 offset 在目录变动时会漏行（正序漏、倒序重），多遍并集补齐。
   async function pass(dir) {
@@ -130,6 +131,7 @@ async function main() {
     let first = true;
     let cursor = true;
     let offset = 0;
+    let consumed = 0;
     for (;;) {
       const body = { limit: PAGE };
       if (first) {
@@ -154,29 +156,32 @@ async function main() {
         log(`total=${total} snapshot=${String(res.snapshot).slice(0, 12)}…`);
       }
       snapshot = res.snapshot ?? snapshot;
+      // 旧服务端每页都返回总数；总数变了说明目录在爬取中变动，offset 可能漏行
+      if (total > 0 && res.total > 0 && res.total !== total) dirty = true;
       const got = res.items || [];
       if (!got.length) break;
       const last = got.at(-1)?.code;
       if (!first && cursor && last === after) {
         // 服务端没实现 after（返回了同一页）：切到 offset 分页，跳过重复页
         cursor = false;
-        offset = items.length;
+        offset = consumed;
         log(`after not supported, falling back to offset=${offset}`);
         continue;
       }
       push(got);
+      consumed += got.length;
       log(`fetched ${items.length}/${total}`);
-      if (total > 0 && items.length >= total) break;
       after = last;
       if (!cursor) offset += got.length;
       first = false;
     }
   }
   await pass('asc');
-  // 缺行时反向再来一遍（插入项在倒序中表现为重复，正序中表现为漏行，并集互补）
-  for (let i = 1; total > 0 && items.length < total && i <= MAX_PASSES - 1; i++) {
-    log(`incomplete ${items.length}/${total}, pass ${i + 1} (desc)`);
-    await pass('desc');
+  // 缺行或目录变动时再扫（倒序与正序互补：插入项在倒序中表现为重复，正序中表现为漏行）
+  for (let i = 1; i <= MAX_PASSES - 1 && (dirty || (total > 0 && items.length < total)); i++) {
+    log(`incomplete ${items.length}/${total}${dirty ? ' (catalog changed)' : ''}, pass ${i + 1}`);
+    dirty = false;
+    await pass(i % 2 === 1 ? 'desc' : 'asc');
   }
   if (total > 0 && items.length !== total) log(`警告：拿到 ${items.length} 条，服务端总数 ${total} 条`);
 
