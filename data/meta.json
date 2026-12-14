@@ -1,75 +1,243 @@
 {
-  "v": 1,
-  "snapshot": "540116e1a76836c1cd4f6269aeb6bd8085341b43e1dd0a673a545aee8efb2ee8",
-  "total": 8485,
-  "serverTotal": 8485,
-  "generated_at": "2026-12-14T03:06:38.596Z",
+  "v": 2,
+  "snapshot": "a95bdac497f81d8c03021d7749f7c072fdbc077e30400b7ee727553f19e47414",
+  "total": 8489,
+  "serverTotal": 8489,
+  "generated_at": "2026-12-14T03:37:28.104Z",
   "source": "https://ltxlib.dpdns.org",
-  "pageSize": 500,
-  "shardSize": 1000,
+  "shardBy": "code[0]",
+  "catalogSha256": "ad494b2ad838df51ee2bd8673aa6afa57fb935043e46381aa65aad487644da7c",
   "shards": [
     {
-      "file": "items-000.json",
-      "first": "1KRMV-279",
-      "last": "BLK-573",
-      "count": 1000,
-      "sha256": "13aa7ae6144dc2cbdb7c59dd65499c03cda4ee8e9e9e366fd5e7f46664ba3d01"
+      "file": "items-1.json",
+      "first": "107SENN-006",
+      "last": "1KRMV-279",
+      "count": 4,
+      "sha256": "87ad640c13329a0b379f970e83d75838306f46dfafa6e7a493e7df2199cc8c6c"
     },
     {
-      "file": "items-001.json",
-      "first": "BLK-608",
-      "last": "FSDSS-714",
-      "count": 1000,
-      "sha256": "47a96f974253db4477e55fd40256574c43f4da107b29ebe0bcd8730065120c05"
+      "file": "items-2.json",
+      "first": "200GANA-1131",
+      "last": "299EWDX-388",
+      "count": 70,
+      "sha256": "575dbf87de92c19350bbb2613ce4a0062cfb173d8580c88b781ba28ea320ddb3"
     },
     {
-      "file": "items-002.json",
-      "first": "FSDSS-717",
-      "last": "IPZZ-343",
-      "count": 1000,
-      "sha256": "bc139e0152e42cbce41a60b3ac74da50048ed38ae02e4f6ab0214a3428a862d7"
+      "file": "items-3.json",
+      "first": "300MAAN-605",
+      "last": "3DSVR-1912",
+      "count": 54,
+      "sha256": "7371a13c605e6b3221430f588acbd60e2478b969fb9eb205eb28f706778ad7d8"
     },
     {
-      "file": "items-003.json",
-      "first": "IPZZ-353",
-      "last": "MDBK-262",
-      "count": 1000,
-      "sha256": "b716478e9381cb3cff18efd92163b57b6a8511a351da7a79525ab55ae9297e7b"
+      "file": "items-4.json",
+      "first": "406FTHT-050",
+      "last": "4PFES-133",
+      "count": 17,
+      "sha256": "95765c2b96e0743c32217e7eb7244015fe1334fa1639c1ac0a90157f97339225"
     },
     {
-      "file": "items-004.json",
-      "first": "MDBK-441",
-      "last": "MIMK-288",
-      "count": 1000,
-      "sha256": "dacb65573dadf2d20e80a3a8880a2e6d8371751120e504ebf0c136f0e09e09be"
+      "file": "items-5.json",
+      "first": "529STCV-192",
+      "last": "567BEAF-231",
+      "count": 7,
+      "sha256": "8f96e261167931af9b34e61eac60b74aaaccbf8d17de5c5ee1f1301fb2eddb70"
     },
     {
-      "file": "items-005.json",
-      "first": "MIMK-294",
-      "last": "REAL-946",
-      "count": 1000,
-      "sha256": "794b132ad7f3236edf71323828abb0fc1c7788b649cf84f242d80f654686c277"
+      "file": "items-7.json",
+      "first": "722BARE-001",
+      "last": "722BARE-001",
+      "count": 1,
+      "sha256": "a1e28da46e2d7d0408774a9cae3bfced991f46525af298c1b8c134fbd9626502"
     },
     {
-      "file": "items-006.json",
-      "first": "REAL-971",
-      "last": "SONE-642",
-      "count": 1000,
-      "sha256": "cb3597566d47af2044cdf71b006b642d567a1afb42a6922bfb2799f540421adf"
+      "file": "items-8.json",
+      "first": "812MMC-032",
+      "last": "858DOJN-034",
+      "count": 3,
+      "sha256": "a262c92f8d9c928286746a455d1cc875c7da6dbe25ad755fae00df16cfea032c"
     },
     {
-      "file": "items-007.json",
-      "first": "SONE-647",
-      "last": "TDMN-013",
-      "count": 1000,
-      "sha256": "a95b4c9520ad0eb0a9e7a86534ec6574acbb3b72ee74dfd1bcce827131b5d76b"
+      "file": "items-9.json",
+      "first": "908JDH-009",
+      "last": "908JDH-009",
+      "count": 1,
+      "sha256": "d0f68117b064e2ec0245be66ec7e96a286952030b5ce42bda689fd69e67a11ca"
     },
     {
-      "file": "items-008.json",
-      "first": "TDT-018",
+      "file": "items-A.json",
+      "first": "AARM-105",
+      "last": "AWD-119",
+      "count": 734,
+      "sha256": "3eeedff7840dd8021922d40db67550ddd9c25e1fa8b833e0c6321a7c988bf6d8"
+    },
+    {
+      "file": "items-B.json",
+      "first": "BAB-032",
+      "last": "BUCH-005",
+      "count": 138,
+      "sha256": "7de92d542fe09712647d51ddcf97dc03a05a234ec43f40c9bb39ced77fdfe1b3"
+    },
+    {
+      "file": "items-C.json",
+      "first": "CAWB-001",
+      "last": "CWM-254",
+      "count": 202,
+      "sha256": "e909c032c5c1cf5b4d4afb0f368b7fe55a9080c2c2ad628682a317d64b5a27fe"
+    },
+    {
+      "file": "items-D.json",
+      "first": "DANDY-167",
+      "last": "DXAN-001",
+      "count": 447,
+      "sha256": "99bbe46e5b3bf310472a67389ea9c959e97fc96fcb3a7e902c76df32352b1f35"
+    },
+    {
+      "file": "items-E.json",
+      "first": "EBOD-011",
+      "last": "EZD-311",
+      "count": 143,
+      "sha256": "0a827a76cc5146a71acf50f233a1f3cceb51355e0fa456b672c20d9b76954e63"
+    },
+    {
+      "file": "items-F.json",
+      "first": "FABS-034",
+      "last": "FTN-035",
+      "count": 213,
+      "sha256": "ade3f5a0548171f0bfeb481a50e2edd16c8764ba87ece542dbbc471137725cc2"
+    },
+    {
+      "file": "items-G.json",
+      "first": "GAJK-036",
+      "last": "GVH-903",
+      "count": 104,
+      "sha256": "40e7bd021557298c8ccdf626cbee9314e009399d31473f66f8cce328855a4e82"
+    },
+    {
+      "file": "items-H.json",
+      "first": "HALT-066",
+      "last": "HZGD-242",
+      "count": 262,
+      "sha256": "13cc0160d9441d967349419b171e87979b2e411b4a6415b1245feb5d0f2de17b"
+    },
+    {
+      "file": "items-I.json",
+      "first": "IBW-495",
+      "last": "ISRD-020",
+      "count": 747,
+      "sha256": "7f4d44368ca7a94b09b5255d97b6ffe8d95d87dff39cd24701a649344448e4f2"
+    },
+    {
+      "file": "items-J.json",
+      "first": "JAC-056",
+      "last": "JYMA-118",
+      "count": 615,
+      "sha256": "be5ce6b0b02c0ca6129c4ba1aea8a9da1605bef6d6ebd2493f4e51836baa3519"
+    },
+    {
+      "file": "items-K.json",
+      "first": "KAAD-044",
+      "last": "KYMI-058",
+      "count": 172,
+      "sha256": "630b42dc8a689c85f4942672f1007a96d60adbb6a14e861f35ebfa9e8bfaa975"
+    },
+    {
+      "file": "items-L.json",
+      "first": "LAIM-023",
+      "last": "LZDQ-006",
+      "count": 43,
+      "sha256": "6dc15db2e67f290fa5318e8b297087826f887bd915e6eef7703d32aeae61f71f"
+    },
+    {
+      "file": "items-M.json",
+      "first": "MAAN-1051",
+      "last": "MYWIFE-614",
+      "count": 1332,
+      "sha256": "f14eb998bf9bbff008f920d7902d04a6140552d367d23a0fd393f3d4d60e18c5"
+    },
+    {
+      "file": "items-N.json",
+      "first": "NACR-914",
+      "last": "NYKD-144",
+      "count": 216,
+      "sha256": "993e6035fc650f8ead5dbc7a550cfcfa2abc636624fb3477ed8ad4383a026eca"
+    },
+    {
+      "file": "items-O.json",
+      "first": "OBA-044",
+      "last": "OSR-005",
+      "count": 43,
+      "sha256": "e057a6ceaceaa7d464ef86741de1d40a0a7d1c6896f61b190a9abecad9f80e18"
+    },
+    {
+      "file": "items-P.json",
+      "first": "PAKO-047",
+      "last": "PZ-771",
+      "count": 327,
+      "sha256": "faf72fd5f45e08ad4ea1bd82d77e3e1f09e97f09def297e2889f0d7234235276"
+    },
+    {
+      "file": "items-R.json",
+      "first": "RAF-014",
+      "last": "ROYD-395",
+      "count": 187,
+      "sha256": "b7e117c8c26a629492dc51d028e3dde70abe2c663bcc918b7327942c370cd5b7"
+    },
+    {
+      "file": "items-S.json",
+      "first": "SABA-613",
+      "last": "SYKH-198",
+      "count": 1914,
+      "sha256": "5f3dd6e3ca460a20aacc282343a0d13cb5ea34875ad58c46be334c59fe7d7708"
+    },
+    {
+      "file": "items-T.json",
+      "first": "TAAK-006",
+      "last": "TYSF-026",
+      "count": 63,
+      "sha256": "e73e290e28c9b1368b26b71815be8341e76d631a153c1da948a1a23523928780"
+    },
+    {
+      "file": "items-U.json",
+      "first": "UFD-037",
+      "last": "UZU-029",
+      "count": 46,
+      "sha256": "72230b9dcdc98de6b840c3c5f61f88440062f987aaa30ff9e4c5106a4f16aadc"
+    },
+    {
+      "file": "items-V.json",
+      "first": "VAGU-161",
+      "last": "VRTM-513",
+      "count": 88,
+      "sha256": "982698ea03ccf81545a89dd668f6df3d395376970ea22d5c42b23d0b75fda45b"
+    },
+    {
+      "file": "items-W.json",
+      "first": "WA-597",
+      "last": "WWK-016",
+      "count": 166,
+      "sha256": "6c7d1ee9c1a28a9186336033909384cd9b8f4ccd35fe9048855839168ef33b18"
+    },
+    {
+      "file": "items-X.json",
+      "first": "XBS-001",
+      "last": "XVSR-914",
+      "count": 79,
+      "sha256": "8e0f357affe32156a801b08650228c313449ff87b08953eea7aa05fad9f1680d"
+    },
+    {
+      "file": "items-Y.json",
+      "first": "YMDD-173",
+      "last": "YYDS-001",
+      "count": 36,
+      "sha256": "749ce5967db993c27c3a063a2f2397aec889e4869ffc212674e32132f0656742"
+    },
+    {
+      "file": "items-Z.json",
+      "first": "ZEX-068",
       "last": "ZUKO-046",
-      "count": 485,
-      "sha256": "70a929ef5aefcd5d14308775de7d101e491c7dd883395c32309a476c312757ad"
+      "count": 15,
+      "sha256": "8c8f7148ac3a44f2a881708de9ad6e9f05dcb312cfeac76393006a4066b6ddfd"
     }
   ]
 }
