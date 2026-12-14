@@ -1,0 +1,9 @@
+{
+  "name": "ltx-github-sync",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync": "node sync.mjs",
+    "test": "node test/mock-e2e.mjs"
+  }
+}

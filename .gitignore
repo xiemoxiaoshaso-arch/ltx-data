@@ -1,0 +1,4 @@
+data/.client-id
+test/last-run.log
+test/last-result.txt
+node_modules/
