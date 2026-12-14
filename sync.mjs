@@ -24,6 +24,7 @@ const BASE = arg('--base', 'https://ltx-web.pages.dev').replace(/\/+$/, '');
 const OUT = path.resolve(arg('--out', './data'));
 const PAGE = parseInt(arg('--page', '500'), 10);
 const SHARD = parseInt(arg('--shard', '1000'), 10);
+const MAX_PASSES = parseInt(arg('--passes', '3'), 10);
 const PROTO = 'ltx-api-response-v1';
 const CLIENT_FILE = path.join(OUT, '.client-id');
 
@@ -122,51 +123,60 @@ async function main() {
   let meta = null;
   let snapshot = null;
   let total = 0;
-  let after = null;
-  let first = true;
-  // cursor=true 时用 after 游标（新服务端）；旧服务端忽略 after 时自动降级为 offset 分页。
-  let cursor = true;
-  let offset = 0;
-  for (;;) {
-    const body = { limit: PAGE };
-    if (first) {
-      body.offset = 0;
-      body.sort = { field: 'code', dir: 'asc' };
-    } else if (cursor) {
-      body.after = after;
-      body.metadata = false;
-      body.count = false;
-      body.statusCounts = false;
-    } else {
-      body.offset = offset;
-      body.sort = { field: 'code', dir: 'asc' };
-      body.metadata = false;
-      body.count = false;
-      body.statusCounts = false;
+  // 单遍扫描：cursor=true 时用 after 游标（新服务端）；旧服务端忽略 after 时自动降级为 offset 分页。
+  // 旧服务端 offset 在目录变动时会漏行（正序漏、倒序重），多遍并集补齐。
+  async function pass(dir) {
+    let after = null;
+    let first = true;
+    let cursor = true;
+    let offset = 0;
+    for (;;) {
+      const body = { limit: PAGE };
+      if (first) {
+        body.offset = 0;
+        body.sort = { field: 'code', dir };
+      } else if (cursor) {
+        body.after = after;
+        body.metadata = false;
+        body.count = false;
+        body.statusCounts = false;
+      } else {
+        body.offset = offset;
+        body.sort = { field: 'code', dir };
+        body.metadata = false;
+        body.count = false;
+        body.statusCounts = false;
+      }
+      const res = await call('/api/items/query', body);
+      if (!meta) {
+        meta = res;
+        total = res.total;
+        log(`total=${total} snapshot=${String(res.snapshot).slice(0, 12)}…`);
+      }
+      snapshot = res.snapshot ?? snapshot;
+      const got = res.items || [];
+      if (!got.length) break;
+      const last = got.at(-1)?.code;
+      if (!first && cursor && last === after) {
+        // 服务端没实现 after（返回了同一页）：切到 offset 分页，跳过重复页
+        cursor = false;
+        offset = items.length;
+        log(`after not supported, falling back to offset=${offset}`);
+        continue;
+      }
+      push(got);
+      log(`fetched ${items.length}/${total}`);
+      if (total > 0 && items.length >= total) break;
+      after = last;
+      if (!cursor) offset += got.length;
+      first = false;
     }
-    const res = await call('/api/items/query', body);
-    if (first) {
-      meta = res;
-      total = res.total;
-      log(`total=${total} snapshot=${String(res.snapshot).slice(0, 12)}…`);
-    }
-    snapshot = res.snapshot ?? snapshot;
-    const got = res.items || [];
-    if (!got.length) break;
-    const last = got.at(-1)?.code;
-    if (!first && cursor && last === after) {
-      // 服务端没实现 after（返回了同一页）：切到 offset 分页，跳过重复页
-      cursor = false;
-      offset = items.length;
-      log(`after not supported, falling back to offset=${offset}`);
-      continue;
-    }
-    push(got);
-    log(`fetched ${items.length}/${total}`);
-    if (total > 0 && items.length >= total) break;
-    after = last;
-    if (!cursor) offset += got.length;
-    first = false;
+  }
+  await pass('asc');
+  // 缺行时反向再来一遍（插入项在倒序中表现为重复，正序中表现为漏行，并集互补）
+  for (let i = 1; total > 0 && items.length < total && i <= MAX_PASSES - 1; i++) {
+    log(`incomplete ${items.length}/${total}, pass ${i + 1} (desc)`);
+    await pass('desc');
   }
   if (total > 0 && items.length !== total) log(`警告：拿到 ${items.length} 条，服务端总数 ${total} 条`);
 
