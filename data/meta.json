@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "snapshot": "7264128af4bfca3ec16d156aa7a8a5b1ca86fe6f1e06f87e3d4c2687ef1821b1",
+  "total": 200,
+  "serverTotal": 8471,
+  "generated_at": "2026-12-14T01:39:47.981Z",
+  "pageSize": 500,
+  "shardSize": 1000,
+  "shards": [
+    {
+      "file": "items-000.json",
+      "first": "107SENN-006",
+      "last": "ABF-100",
+      "count": 200,
+      "sha256": "e1c5028a5e131c6f10c3007139e6296bcd1ebb535f3058deaa284abc89c1a4ac"
+    }
+  ]
+}
