@@ -20,12 +20,14 @@ const arg = (name, dflt) => {
   const i = args.indexOf(name);
   return i >= 0 && args[i + 1] ? args[i + 1] : dflt;
 };
-const BASE = arg('--base', 'https://ltx-web.pages.dev').replace(/\/+$/, '');
+const BASE = arg('--base', 'https://ltxlib.dpdns.org').replace(/\/+$/, '');
 const OUT = path.resolve(arg('--out', './data'));
 const PAGE = parseInt(arg('--page', '500'), 10);
 const SHARD = parseInt(arg('--shard', '1000'), 10);
 const MAX_PASSES = parseInt(arg('--passes', '3'), 10);
 const PROTO = 'ltx-api-response-v1';
+// 官网 nginx 会拦非浏览器 UA，带上常见浏览器 UA。
+const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36';
 const CLIENT_FILE = path.join(OUT, '.client-id');
 
 const subtle = crypto.webcrypto.subtle;
@@ -60,7 +62,7 @@ async function negotiate() {
   const pub = b64u(await subtle.exportKey('raw', kp.publicKey));
   const res = await fetch(`${BASE}/api/crypto/session`, {
     method: 'POST',
-    headers: { 'content-type': 'application/json' },
+    headers: { 'content-type': 'application/json', 'user-agent': UA },
     body: JSON.stringify({ v: 1, publicKey: pub }),
   });
   if (!res.ok) throw new Error(`session ${res.status}`);
@@ -82,7 +84,7 @@ async function call(pathname, body) {
   if (!session) await negotiate();
   const rid = b64u(crypto.randomBytes(16));
   const method = body === undefined ? 'GET' : 'POST';
-  const headers = { 'x-ltx-session': session.sid, 'x-ltx-request': rid, 'x-ltx-client': CID };
+  const headers = { 'x-ltx-session': session.sid, 'x-ltx-request': rid, 'x-ltx-client': CID, 'user-agent': UA };
   if (body !== undefined) headers['content-type'] = 'application/json';
   const res = await fetch(`${BASE}${pathname}`, {
     method,
