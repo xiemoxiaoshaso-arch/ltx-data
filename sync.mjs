@@ -115,18 +115,31 @@ async function main() {
 
   log(`base=${BASE} out=${OUT}`);
   const items = [];
+  const seen = new Set();
+  const push = (list) => {
+    for (const it of list) if (!seen.has(it.code)) { seen.add(it.code); items.push(it); }
+  };
   let meta = null;
   let snapshot = null;
   let total = 0;
   let after = null;
   let first = true;
+  // cursor=true 时用 after 游标（新服务端）；旧服务端忽略 after 时自动降级为 offset 分页。
+  let cursor = true;
+  let offset = 0;
   for (;;) {
     const body = { limit: PAGE };
     if (first) {
       body.offset = 0;
       body.sort = { field: 'code', dir: 'asc' };
-    } else {
+    } else if (cursor) {
       body.after = after;
+      body.metadata = false;
+      body.count = false;
+      body.statusCounts = false;
+    } else {
+      body.offset = offset;
+      body.sort = { field: 'code', dir: 'asc' };
       body.metadata = false;
       body.count = false;
       body.statusCounts = false;
@@ -139,13 +152,20 @@ async function main() {
     }
     snapshot = res.snapshot ?? snapshot;
     const got = res.items || [];
-    for (const it of got) items.push(it);
-    log(`fetched ${items.length}/${total}`);
     if (!got.length) break;
-    if (total > 0 && items.length >= total) break;
     const last = got.at(-1)?.code;
-    if (!first && last === after) throw new Error('游标不被服务端支持（after 被忽略）');
+    if (!first && cursor && last === after) {
+      // 服务端没实现 after（返回了同一页）：切到 offset 分页，跳过重复页
+      cursor = false;
+      offset = items.length;
+      log(`after not supported, falling back to offset=${offset}`);
+      continue;
+    }
+    push(got);
+    log(`fetched ${items.length}/${total}`);
+    if (total > 0 && items.length >= total) break;
     after = last;
+    if (!cursor) offset += got.length;
     first = false;
   }
   if (total > 0 && items.length !== total) log(`警告：拿到 ${items.length} 条，服务端总数 ${total} 条`);

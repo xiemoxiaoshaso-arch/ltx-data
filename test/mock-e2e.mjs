@@ -44,7 +44,7 @@ const server = http.createServer(async (req, res) => {
     if (!s) { res.writeHead(428); res.end('{}'); return; }
     const body = JSON.parse(raw);
     const limit = body.limit || 60;
-    const after = body.after || '';
+    const after = process.env.IGNORE_AFTER ? '' : (body.after || '');
     const sorted = items.filter((i) => i.code > after).sort((a, b) => a.code < b.code ? -1 : 1);
     const page = sorted.slice(body.offset || 0, (body.offset || 0) + limit);
     const payload = {
