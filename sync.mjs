@@ -138,10 +138,12 @@ async function main() {
       log(`total=${total} snapshot=${String(res.snapshot).slice(0, 12)}…`);
     }
     snapshot = res.snapshot ?? snapshot;
-    for (const it of res.items || []) items.push(it);
+    const got = res.items || [];
+    for (const it of got) items.push(it);
     log(`fetched ${items.length}/${total}`);
-    const last = res.items?.at(-1)?.code;
-    if (!res.items?.length || res.items.length < PAGE) break;
+    if (!got.length) break;
+    if (total > 0 && items.length >= total) break;
+    const last = got.at(-1)?.code;
     if (!first && last === after) throw new Error('游标不被服务端支持（after 被忽略）');
     after = last;
     first = false;
