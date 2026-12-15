@@ -1,9 +1,9 @@
 {
   "v": 2,
-  "snapshot": "4f7f38ef2d58cfbfc8c1ae87f808acd59812f56daaa7d2d71c64ab4bf01ca7c8",
+  "snapshot": "971247cc3782f7cabc5db39d82fdb7b922aaaf7232fa9f6cd6f9fa55c8d14689",
   "total": 8917,
   "serverTotal": 8917,
-  "generated_at": "2026-12-15T03:06:50.265Z",
+  "generated_at": "2026-12-15T03:16:23.969Z",
   "source": "https://ltxlib.dpdns.org/",
   "shardBy": "code[0]",
   "shards": [
