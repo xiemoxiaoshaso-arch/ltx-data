@@ -1,0 +1,209 @@
+{
+  "v": 2,
+  "snapshot": "536e1deeb88b53714ad9ad16251ea5d7aa0a10e2c9209150948f0c32955bdd16",
+  "total": 9888,
+  "serverTotal": 9880,
+  "generated_at": "2026-12-22T03:01:09.204Z",
+  "source": "https://ltxlib.dpdns.org/",
+  "shardBy": "code[0]",
+  "shards": [
+    {
+      "file": "items-1.json",
+      "first": "107SENN-006",
+      "last": "1KRMV-279",
+      "count": 4
+    },
+    {
+      "file": "items-2.json",
+      "first": "200GANA-1131",
+      "last": "299EWDX-388",
+      "count": 90
+    },
+    {
+      "file": "items-3.json",
+      "first": "300MAAN-605",
+      "last": "3DSVR-1912",
+      "count": 63
+    },
+    {
+      "file": "items-4.json",
+      "first": "406FTHT-050",
+      "last": "4PFES-133",
+      "count": 21
+    },
+    {
+      "file": "items-5.json",
+      "first": "529STCV-192",
+      "last": "567BEAF-231",
+      "count": 8
+    },
+    {
+      "file": "items-7.json",
+      "first": "722BARE-001",
+      "last": "722BARE-001",
+      "count": 1
+    },
+    {
+      "file": "items-8.json",
+      "first": "812MMC-032",
+      "last": "858DOJN-034",
+      "count": 3
+    },
+    {
+      "file": "items-9.json",
+      "first": "908JDH-009",
+      "last": "908JDH-009",
+      "count": 1
+    },
+    {
+      "file": "items-A.json",
+      "first": "AARM-105",
+      "last": "AWD-119",
+      "count": 858
+    },
+    {
+      "file": "items-B.json",
+      "first": "BAB-032",
+      "last": "BUR-327",
+      "count": 153
+    },
+    {
+      "file": "items-C.json",
+      "first": "CAWB-001",
+      "last": "CWM-254",
+      "count": 243
+    },
+    {
+      "file": "items-D.json",
+      "first": "DAL-013",
+      "last": "DXAN-001",
+      "count": 525
+    },
+    {
+      "file": "items-E.json",
+      "first": "EBOD-011",
+      "last": "EZD-311",
+      "count": 158
+    },
+    {
+      "file": "items-F.json",
+      "first": "FABS-034",
+      "last": "FUNK-030",
+      "count": 255
+    },
+    {
+      "file": "items-G.json",
+      "first": "GAJK-036",
+      "last": "GVH-906",
+      "count": 124
+    },
+    {
+      "file": "items-H.json",
+      "first": "HALT-066",
+      "last": "HZGD-248",
+      "count": 315
+    },
+    {
+      "file": "items-I.json",
+      "first": "IBW-495",
+      "last": "ISRD-020",
+      "count": 854
+    },
+    {
+      "file": "items-J.json",
+      "first": "JAC-056",
+      "last": "JYMA-120",
+      "count": 726
+    },
+    {
+      "file": "items-K.json",
+      "first": "KAAD-044",
+      "last": "KYMI-058",
+      "count": 201
+    },
+    {
+      "file": "items-L.json",
+      "first": "LAIM-023",
+      "last": "LZDQ-006",
+      "count": 51
+    },
+    {
+      "file": "items-M.json",
+      "first": "MAAN-1051",
+      "last": "MYWIFE-614",
+      "count": 1545
+    },
+    {
+      "file": "items-N.json",
+      "first": "NACR-914",
+      "last": "NYKD-144",
+      "count": 253
+    },
+    {
+      "file": "items-O.json",
+      "first": "OBA-044",
+      "last": "OYCVR-075",
+      "count": 51
+    },
+    {
+      "file": "items-P.json",
+      "first": "PAKO-047",
+      "last": "PZ-771",
+      "count": 396
+    },
+    {
+      "file": "items-R.json",
+      "first": "RAF-014",
+      "last": "RPRJ-001",
+      "count": 227
+    },
+    {
+      "file": "items-S.json",
+      "first": "SABA-164",
+      "last": "SYKH-198",
+      "count": 2192
+    },
+    {
+      "file": "items-T.json",
+      "first": "TAAK-006",
+      "last": "TYSF-026",
+      "count": 78
+    },
+    {
+      "file": "items-U.json",
+      "first": "UFD-037",
+      "last": "UZU-029",
+      "count": 53
+    },
+    {
+      "file": "items-V.json",
+      "first": "VAGU-161",
+      "last": "VSPDS-606",
+      "count": 103
+    },
+    {
+      "file": "items-W.json",
+      "first": "WA-597",
+      "last": "WWK-016",
+      "count": 196
+    },
+    {
+      "file": "items-X.json",
+      "first": "XBS-001",
+      "last": "XVSR-914",
+      "count": 82
+    },
+    {
+      "file": "items-Y.json",
+      "first": "YMDD-173",
+      "last": "YYDS-001",
+      "count": 39
+    },
+    {
+      "file": "items-Z.json",
+      "first": "ZEX-068",
+      "last": "ZUKO-046",
+      "count": 19
+    }
+  ]
+}
